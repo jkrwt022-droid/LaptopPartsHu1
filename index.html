@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptop Parts Hub - متجر قطع غيار اللابتوب الأصلية</title>
+  <meta name="description"
+    content="متجر متخصص في بيع قطع غيار اللابتوبات الأصلية والمتوافقة لجميع الماركات العالمية. بطاريات، شاشات، كيبوردات، مراوح تبريد، رامات، وأقراص SSD.">
+
+  <!-- FontAwesome Icons for modern e-commerce visual assets -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header Navigation -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <!-- Logo -->
+      <a href="#home" class="logo" id="logo-link">
+        <div class="logo-icon">LPH</div>
+        <span data-i18n="logoText">Laptop Parts Hub</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="active" data-page="home" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="#store" data-page="store" data-i18n="navStore">المنتجات</a></li>
+          <li><a href="#tracking" data-page="tracking" data-i18n="navTracking">تتبع الطلب</a></li>
+          <li><a href="#about" data-page="about" data-i18n="navAbout">من نحن</a></li>
+          <li><a href="#contact" data-page="contact" data-i18n="navContact">اتصل بنا</a></li>
+        </ul>
+      </nav>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <button class="lang-btn" id="lang-toggle" aria-label="Switch Language">EN</button>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button class="action-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+
+        <!-- Shopping Cart Trigger -->
+        <a href="#cart" class="action-btn" id="cart-link" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cart-count">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Area (Dynamic SPA Render Area) -->
+  <main id="app-view">
+    <!-- Dynamic page content will load here via JavaScript -->
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info Column -->
+        <div>
+          <a href="#home" class="logo footer-logo">
+            <div class="logo-icon">LPH</div>
+            <span data-i18n="logoText">Laptop Parts Hub</span>
+          </a>
+          <p class="footer-desc" data-i18n="footerDesc">
+            متجرنا متخصص في توفير قطع غيار اللابتوبات الأصلية والمضمونة بكافة الفئات والماركات العالمية لضمان تجديد
+            كفاءة أجهزتكم بأفضل الأسعار.
+          </p>
+          <div class="social-links">
+            <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com" target="_blank" class="social-btn" aria-label="Twitter"><i
+                class="fa-brands fa-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="social-btn" aria-label="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links Column -->
+        <div>
+          <h3 class="footer-title" data-i18n="footerLinksTitle">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="#store" data-i18n="navStore">كل قطع الغيار</a></li>
+            <li><a href="#tracking" data-i18n="navTracking">تتبع الطلبات</a></li>
+            <li><a href="#about" data-i18n="navAbout">من نحن</a></li>
+            <li><a href="#contact" data-i18n="navContact">اتصل بنا</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories Column -->
+        <div>
+          <h3 class="footer-title" data-i18n="footerCategoriesTitle">الأقسام الرئيسية</h3>
+          <ul class="footer-links">
+            <li><a href="#store?category=batteries" data-i18n="catBatteries">بطاريات لابتوب</a></li>
+            <li><a href="#store?category=screens" data-i18n="catScreens">شاشات لابتوب</a></li>
+            <li><a href="#store?category=keyboards" data-i18n="catKeyboards">كيبوردات لابتوب</a></li>
+            <li><a href="#store?category=ram" data-i18n="catRam">ذواكر عشوائية (رام)</a></li>
+            <li><a href="#store?category=ssd" data-i18n="catSsd">أقراص SSD سريعة</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact details Column -->
+        <div>
+          <h3 class="footer-title" data-i18n="footerContactTitle">معلومات التواصل</h3>
+          <ul class="footer-contact-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span data-i18n="contactAddress">سوق الهنود الحديده</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+967 776 075 600</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>info@laptoppartshub.com</span>
+            </li>
+            <li>
+              <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+              <a href="https://wa.me/967776075600" target="_blank" data-i18n="whatsappSupport">الدعم المباشر عبر
+                واتساب</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Laptop Parts Hub. <span data-i18n="footerRights">جميع الحقوق
+            محفوظة.</span></p>
+        <div class="payment-methods-logos">
+          <i class="fa-brands fa-cc-visa" title="Visa"></i>
+          <i class="fa-brands fa-cc-mastercard" title="MasterCard"></i>
+          <i class="fa-brands fa-cc-paypal" title="PayPal"></i>
+          <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+          <i class="fa-solid fa-building-columns" title="Bank Transfer"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
